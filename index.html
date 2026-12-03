@@ -1,0 +1,1169 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#27324f">
+<title>星尘航线 · 小王子的纸艺星图</title>
+<link rel="icon" href="data:,">
+<style>
+/*
+PAPER SPEC
+BRIEF: 中国用户、单页互动童话海报；午夜星图、八站原著场景、清晰旗帜；纯真浪漫、孤独思考、温柔相遇。
+SUBJECT: 一张可旅行的星图；先看见金色航线与纸飞船，再看见八座手工剪纸微缩场景。
+STOCK: 180–240gsm 哑光卡纸；星图为靛蓝印刷卡，场景为分层彩卡，玻璃罩为半透明薄纸；低对比纤维。
+PALETTE: ground #27324F/#344463; page #E9DFC5; core #F5EBD7; ink #40364B; coral #C96A5E;
+         rose #B94F58; gold #D7A64C; teal #6B9993; sage #83977B; violet #746C9A; sand #CAA36B; leak #171E38.
+LIGHT: 左上方暖纸光，正面补光约 1/3；投影向右下，深蓝紫影；只有点灯人灯罩有暖色透光。
+LENS: 星图页正视微俯视；主体全部清晰，边缘少量失焦装饰；无地平线、无塑料反射。
+FORMAT: 响应式单页，桌面 16:10 星图；手机可横向拖动；完整八站与安全边距；无外部资源。
+GROUND: 纤维星图纸、双色星云印版、手工星点与星座墨线；唯一主线为八站金墨航线。
+LAYOUT: 1600x940 星图，顺时针蜿蜒路线；八组独立纸雕、15+ 类物件，页面侧栏为旅行手记。
+MOTION: 纸飞船固定路径移动，到站停留 2.6 秒；点击站点沿原路往返；旗帜轻转展开，卡片像纸页翻动。
+LIFE: 火山区纸烟、玫瑰花瓣、草原萤火、沙漠风尘；安静、稀疏、低幅。
+TYPES: 叠层星球的平面印版；立卡人物；折盒王座/桌台/井架；交叉纸卡植物；多层剪纸飞行器。
+SOUND: 无。
+BANNED: 纯白纯黑、光面 CG、统一白边贴纸、灰黑投影、无意义粒子、隐藏未来站点、模糊旗帜文字。
+QA: 桌面与手机截图；八站文字与路线；播放/暂停/进度/跳转/键盘；减少动态效果；控制台无错误。
+*/
+:root {
+  --night: #202a46;
+  --night-2: #344463;
+  --night-3: #465674;
+  --ink: #40364b;
+  --ink-soft: #6d6170;
+  --page: #e9dfc5;
+  --page-deep: #d8c9a9;
+  --core: #f5ebd7;
+  --gold: #d7a64c;
+  --gold-deep: #a97935;
+  --coral: #c96a5e;
+  --rose: #b94f58;
+  --teal: #6b9993;
+  --sage: #83977b;
+  --violet: #746c9a;
+  --sand: #caa36b;
+  --shadow: #171e38;
+  --paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82 .58' numOctaves='2' seed='19' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .28 0 0 0 0 .22 0 0 0 0 .20 .34 0 0 0 -.13'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  --paper-up: linear(0,.024,.087,.18,.297,.431,.574,.72,.861,.993,1.091,1.124,1.095,1.032,.971,.936,.936,.964,1.003,1.033,1.043,1.032,1.009,.986,.974,.975,.987,1.002,1.013,1.016,1.011,1.003,.995,.992,.993,.996,1,1.002,1.003,1.002,1);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: var(--night); }
+body {
+  color: var(--ink);
+  font-family: "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+  background-color: var(--night);
+  background-image: radial-gradient(circle at 18% 10%, #3b4967 0, transparent 34%), radial-gradient(circle at 82% 90%, #18223c 0, transparent 40%);
+}
+button, input { font: inherit; }
+button { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, input:focus-visible, [role="button"]:focus-visible { outline: 2px dashed var(--gold); outline-offset: 4px; }
+.page-shell {
+  width: min(1880px, 100%);
+  height: 100dvh;
+  min-height: 720px;
+  margin: 0 auto;
+  padding: 16px 20px 14px;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 13px;
+}
+.masthead {
+  min-height: 74px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 4px 4px 0;
+  color: var(--core);
+}
+.brand { display: flex; align-items: center; gap: 15px; min-width: 0; }
+.brand-star { width: 44px; height: 44px; flex: 0 0 auto; filter: drop-shadow(3px 4px 0 #151c32); }
+.eyebrow { margin: 0 0 2px; color: #c6bda9; font: 600 10px/1.2 Georgia, serif; letter-spacing: .24em; text-transform: uppercase; }
+h1 { margin: 0; font-size: clamp(25px, 2.4vw, 38px); font-weight: 600; letter-spacing: .13em; line-height: 1.1; }
+.subtitle { margin: 5px 0 0; color: #c9c2b4; font-size: 12px; letter-spacing: .12em; }
+.mast-note { display: flex; align-items: center; gap: 13px; text-align: right; }
+.mast-note .line { width: 54px; height: 1px; background: #93886f; }
+.mast-note strong { display: block; font: italic 22px/1 Georgia, serif; color: var(--gold); }
+.mast-note span { display: block; margin-top: 5px; color: #c6bda9; font-size: 11px; letter-spacing: .15em; }
+.atlas-body { min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 286px; gap: 14px; }
+.map-frame {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 4px 7px 5px 3px;
+  background: var(--night-2);
+  box-shadow: 0 0 0 1px #121a31, 1px 2px 0 1px #53617a, 3px 4px 3px #131a2d, 12px 18px 30px #11182b;
+}
+.map-frame::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(222, 204, 164, .34);
+  outline: 1px solid rgba(222, 204, 164, .12);
+  outline-offset: 3px;
+  pointer-events: none;
+  z-index: 3;
+}
+.map-scroll { width: 100%; height: 100%; overflow: hidden; overscroll-behavior: contain; }
+#starMap { display: block; width: 100%; height: 100%; min-height: 390px; }
+.map-caption {
+  position: absolute;
+  left: 24px;
+  bottom: 18px;
+  z-index: 4;
+  color: #d8cfb9;
+  font-size: 11px;
+  letter-spacing: .11em;
+  pointer-events: none;
+  text-shadow: 0 1px 2px #192139;
+}
+.mobile-pan { display: none; }
+.station { cursor: pointer; }
+.station .focus-ring { opacity: 0; fill: none; stroke: var(--gold); stroke-width: 2; stroke-dasharray: 4 8; }
+.station:focus-visible { outline: none; }
+.station:focus-visible .focus-ring { opacity: .9; }
+.station .standup { transform-box: fill-box; transform-origin: 50% 100%; }
+.station.is-active .standup { animation: paper-arrive .9s var(--paper-up) both; }
+.station .flag-cloth { fill: #eadfc4; transition: fill .18s; }
+.station.is-active .flag-cloth { fill: #e3b75e; }
+.station.is-active .flag-paper { transform-box: fill-box; transform-origin: 0 50%; animation: flag-turn .7s var(--paper-up) both; }
+.station.is-future .standup { opacity: .91; }
+.station:hover .flag-cloth { fill: #efcf86; }
+.station:hover .planet-main { stroke-width: 3; }
+.station.is-active .visit-mark { opacity: 1; }
+.visit-mark { opacity: 0; transition: opacity .2s; }
+@keyframes paper-arrive { from { transform: perspective(700px) rotateX(9deg); } to { transform: perspective(700px) rotateX(0); } }
+@keyframes flag-turn { from { transform: rotate(-7deg); } to { transform: rotate(0); } }
+.story-sheet {
+  position: relative;
+  min-height: 0;
+  padding: 22px 22px 18px;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--page);
+  background-image: var(--paper);
+  border-radius: 3px 6px 4px 5px;
+  box-shadow: inset 1px 1px 0 rgba(245,235,215,.8), 0 0 0 1px #171b2d, 1px 2px 0 1px #b4a382, 3px 4px 2px #141b30, 10px 16px 24px #11182a;
+  overflow: hidden;
+}
+.story-sheet::before { content: ""; position: absolute; inset: 8px; border: 1px solid rgba(64,54,75,.28); pointer-events: none; }
+.story-sheet::after { content: ""; position: absolute; left: 20px; right: 20px; top: 54px; height: 1px; background: rgba(64,54,75,.23); }
+.story-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; position: relative; z-index: 1; }
+.story-kicker { font-size: 10px; font-weight: 700; letter-spacing: .18em; }
+.story-count { font: italic 18px/1 Georgia, serif; color: var(--gold-deep); }
+.story-content { position: relative; z-index: 1; padding-top: 26px; }
+.story-content.turn { animation: story-turn .48s cubic-bezier(.65,0,.35,1) both; }
+@keyframes story-turn { from { transform: translateY(9px) rotate(-.45deg); } to { transform: none; } }
+.story-symbol { width: 54px; height: 54px; margin-bottom: 14px; color: var(--coral); }
+.story-content h2 { margin: 0 0 7px; font-size: 27px; line-height: 1.25; font-weight: 600; letter-spacing: .06em; }
+.story-theme { margin: 0 0 18px; color: var(--gold-deep); font-size: 11px; font-weight: 700; letter-spacing: .16em; }
+.story-copy { margin: 0; color: #574a59; font-size: 14px; line-height: 1.9; text-align: justify; }
+.story-whisper { margin: 17px 0 0; padding: 13px 0 0 14px; border-top: 1px solid rgba(64,54,75,.22); border-left: 3px solid var(--coral); color: #675664; font-size: 12px; line-height: 1.7; }
+.story-bottom { position: relative; z-index: 1; margin-top: auto; padding-top: 18px; }
+.story-bottom p { margin: 0 0 10px; color: var(--ink-soft); font-size: 10px; letter-spacing: .12em; }
+.chapter-dots { display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px; }
+.chapter-dots span { height: 5px; background: #c5b89d; border: 1px solid rgba(64,54,75,.18); }
+.chapter-dots span.visited { background: var(--teal); }
+.chapter-dots span.active { background: var(--coral); border-color: var(--ink); }
+.journey-controls {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 16px;
+  align-items: stretch;
+  padding: 12px 14px;
+  background-color: var(--page);
+  background-image: var(--paper);
+  border-radius: 4px 3px 6px 4px;
+  box-shadow: inset 1px 1px 0 rgba(245,235,215,.75), 0 0 0 1px #141a2d, 1px 2px 0 1px #ae9e7e, 3px 4px 3px #11182b, 10px 14px 22px #11182b;
+}
+.transport { display: grid; grid-template-columns: auto auto; gap: 9px 10px; align-content: center; }
+.button-row { display: flex; gap: 7px; grid-column: 1 / -1; }
+.btn {
+  min-height: 38px;
+  border: 0;
+  border-radius: 3px 4px 3px 5px;
+  padding: 9px 13px;
+  color: var(--ink);
+  background-color: var(--page);
+  background-image: var(--paper);
+  box-shadow: inset 1px 1px 0 rgba(245,235,215,.7), 0 0 0 1px var(--ink), 1px 2px 0 #b3a17e, 2px 3px 2px rgba(64,54,75,.3);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  cursor: pointer;
+  transition: transform .08s, box-shadow .08s;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translate(1px,2px); box-shadow: inset 1px 1px 0 rgba(245,235,215,.6), 0 0 0 1px var(--ink), 1px 1px 1px rgba(64,54,75,.35); }
+.btn.primary { min-width: 126px; color: var(--core); background-color: #9e514d; background-image: var(--paper); }
+.btn.icon { min-width: 38px; padding: 8px 10px; }
+.btn svg { width: 14px; height: 14px; vertical-align: -2px; margin-right: 5px; }
+.btn.icon svg { margin: 0; }
+.progress-wrap { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(90px,1fr) 40px; align-items: center; gap: 8px; }
+input[type="range"] {
+  --range-progress: 0%;
+  width: 100%;
+  height: 18px;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-runnable-track { height: 5px; background: linear-gradient(to right, var(--gold) 0 var(--range-progress), #c5b89d var(--range-progress) 100%); border: 1px solid rgba(64,54,75,.45); }
+input[type="range"]::-moz-range-track { height: 5px; background: #c5b89d; border: 1px solid rgba(64,54,75,.45); }
+input[type="range"]::-moz-range-progress { height: 5px; background: var(--gold); }
+input[type="range"]::-webkit-slider-thumb { appearance: none; width: 15px; height: 15px; margin-top: -6px; border-radius: 50%; background: var(--coral); border: 2px solid var(--ink); box-shadow: 1px 2px 0 #a88f6a; }
+input[type="range"]::-moz-range-thumb { width: 13px; height: 13px; border-radius: 50%; background: var(--coral); border: 2px solid var(--ink); }
+#progressText { font: italic 13px/1 Georgia, serif; color: var(--ink); text-align: right; }
+.route-nav { display: grid; grid-template-columns: repeat(8, minmax(70px, 1fr)); gap: 6px; min-width: 0; }
+.stop-btn {
+  position: relative;
+  min-width: 0;
+  min-height: 68px;
+  border: 1px solid rgba(64,54,75,.35);
+  border-radius: 2px 4px 3px 2px;
+  padding: 9px 4px 7px;
+  background: rgba(233,223,197,.52);
+  color: var(--ink);
+  cursor: pointer;
+  line-height: 1.25;
+}
+.stop-btn .num { display: block; margin-bottom: 5px; color: var(--gold-deep); font: italic 14px/1 Georgia, serif; }
+.stop-btn .name { display: block; font-size: 11px; font-weight: 700; white-space: normal; }
+.stop-btn::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 4px; height: 2px; background: transparent; }
+.stop-btn.visited::after { background: var(--teal); }
+.stop-btn.active { background: #e4c77f; border-color: var(--ink); box-shadow: 1px 2px 0 #b39b70; transform: translateY(-1px); }
+.stop-btn.active::after { background: var(--coral); }
+.stop-btn:hover { background: #eddba9; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.noscript { position: fixed; inset: auto 20px 20px; z-index: 20; padding: 14px; background: var(--page); color: var(--ink); border: 1px solid var(--ink); }
+@media (max-width: 1240px) {
+  .page-shell { padding-inline: 12px; }
+  .atlas-body { grid-template-columns: minmax(0,1fr) 250px; gap: 10px; }
+  .story-sheet { padding-inline: 18px; }
+  .story-content h2 { font-size: 23px; }
+  .story-copy { font-size: 13px; }
+  .journey-controls { gap: 10px; }
+  .route-nav { grid-template-columns: repeat(4, 1fr); }
+  .stop-btn { min-height: 43px; padding: 5px 4px; display: flex; align-items: center; justify-content: center; gap: 6px; }
+  .stop-btn .num { margin: 0; font-size: 12px; }
+  .stop-btn::after { bottom: 1px; }
+}
+@media (max-width: 900px) {
+  .page-shell { height: auto; min-height: 100dvh; display: block; padding: 12px; }
+  .masthead { min-height: 68px; margin-bottom: 12px; }
+  .mast-note { display: none; }
+  .atlas-body { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  .map-frame { height: min(66vw, 580px); min-height: 390px; }
+  .story-sheet { min-height: 290px; }
+  .story-content { display: grid; grid-template-columns: 60px 1fr; column-gap: 15px; padding-top: 22px; }
+  .story-symbol { grid-row: 1 / 5; }
+  .story-content h2, .story-theme, .story-copy, .story-whisper { grid-column: 2; }
+  .story-whisper { margin-top: 10px; }
+  .story-bottom { margin-top: 14px; }
+  .journey-controls { margin-top: 14px; grid-template-columns: 1fr; }
+  .transport { grid-template-columns: 1fr; }
+  .button-row { justify-content: center; }
+  .route-nav { display: flex; overflow-x: auto; padding: 2px 2px 7px; }
+  .stop-btn { flex: 0 0 102px; min-height: 48px; }
+}
+@media (max-width: 620px) {
+  .page-shell { padding: 9px; }
+  .brand { gap: 9px; }
+  .brand-star { width: 35px; height: 35px; }
+  h1 { font-size: 25px; }
+  .subtitle { font-size: 10px; letter-spacing: .06em; }
+  .eyebrow { font-size: 8px; }
+  .map-frame { height: auto; min-height: 0; }
+  .map-scroll { height: auto; overflow-x: auto; overflow-y: hidden; scrollbar-color: var(--gold) var(--night); }
+  #starMap { width: 1080px; max-width: none; height: 634px; min-height: 0; }
+  .map-caption { left: 18px; bottom: 14px; font-size: 10px; }
+  .desktop-hint { display: none; }
+  .mobile-pan { display: inline; }
+  .story-sheet { min-height: 330px; }
+  .story-content { display: block; }
+  .story-symbol { width: 44px; height: 44px; float: right; margin: 0 0 6px 12px; }
+  .story-content h2, .story-theme, .story-copy, .story-whisper { grid-column: auto; }
+  .story-content h2 { font-size: 24px; }
+  .journey-controls { padding: 11px; }
+  .btn { min-height: 42px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="page-shell">
+  <header class="masthead">
+    <div class="brand">
+      <svg class="brand-star" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M24 2 30 17 46 23 31 30 24 46 17 31 2 24 17 17Z" fill="#a97935" stroke="#171e38" stroke-width="1.6"/>
+        <path d="M24 2 24 24 2 24 17 17Z" fill="#f0cf7b"/>
+        <path d="M24 2 30 17 46 23 24 24Z" fill="#d7a64c"/>
+        <path d="M24 24 31 30 24 46 17 31Z" fill="#c96a5e"/>
+      </svg>
+      <div>
+        <p class="eyebrow">Une carte pour les rencontres · 1906</p>
+        <h1>星尘航线</h1>
+        <p class="subtitle">小王子的八站星际旅行 · 一幅可以探索的纸艺星图</p>
+      </div>
+    </div>
+    <div class="mast-note" aria-hidden="true">
+      <div class="line"></div>
+      <div><strong>8 escales</strong><span>从 B612 到地球沙漠</span></div>
+    </div>
+  </header>
+
+  <main class="atlas-body">
+    <section class="map-frame" aria-label="小王子的八站互动星图">
+      <div class="map-scroll" id="mapScroll">
+        <svg id="starMap" viewBox="0 0 1600 940" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="mapTitle mapDesc">
+          <title id="mapTitle">星尘航线：小王子八站旅行星图</title>
+          <desc id="mapDesc">从 B612 星球出发，依次经过玫瑰园、国王星球、爱慕虚荣者星球、商人星球、点灯人星球、狐狸的草原，最终到达地球沙漠。可点击每面旗帜让飞行器跳转。</desc>
+          <defs>
+            <filter id="paperShadow" x="-25%" y="-25%" width="155%" height="165%">
+              <feDropShadow dx="1.5" dy="2" stdDeviation="1" flood-color="#171e38" flood-opacity=".62"/>
+              <feDropShadow dx="7" dy="9" stdDeviation="6" flood-color="#171e38" flood-opacity=".34"/>
+            </filter>
+            <filter id="smallShadow" x="-30%" y="-30%" width="170%" height="180%">
+              <feDropShadow dx="2" dy="3" stdDeviation="1.5" flood-color="#171e38" flood-opacity=".52"/>
+            </filter>
+            <filter id="farBlur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.2"/></filter>
+            <filter id="mapFibre" x="0" y="0" width="100%" height="100%">
+              <feTurbulence type="fractalNoise" baseFrequency=".72 .48" numOctaves="2" seed="23" stitchTiles="stitch" result="n"/>
+              <feColorMatrix in="n" values="0 0 0 0 .72 0 0 0 0 .66 0 0 0 0 .52 0 0 0 .14 0"/>
+            </filter>
+            <radialGradient id="lampGlow">
+              <stop offset="0" stop-color="#f6cc72" stop-opacity=".72"/>
+              <stop offset=".45" stop-color="#eab85e" stop-opacity=".25"/>
+              <stop offset="1" stop-color="#eab85e" stop-opacity="0"/>
+            </radialGradient>
+            <pattern id="graticule" width="100" height="100" patternUnits="userSpaceOnUse">
+              <path d="M100 0H0V100" fill="none" stroke="#a9b0ba" stroke-opacity=".075" stroke-width="1"/>
+              <circle cx="0" cy="0" r="2" fill="#c8bda1" fill-opacity=".16"/>
+            </pattern>
+            <clipPath id="b612Clip"><circle r="87"/></clipPath>
+            <symbol id="cutStar" viewBox="-20 -20 40 40">
+              <path d="M0-19 5-6 18-2 7 5 3 19-4 7-18 3-7-5Z" fill="#d7a64c" stroke="#40364b" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M0-19 0 1-18 3-7-5Z" fill="#f0d48c"/>
+              <path d="M0 1 18-2 7 5 3 19Z" fill="#b97c42"/>
+            </symbol>
+            <symbol id="roseBloom" viewBox="-24 -24 48 48">
+              <path d="M0 18C-4 8-20 7-18-5-18-14-8-16-4-12-6-23 10-24 12-13 25-12 25 3 15 8 13 20 2 23 0 18Z" fill="#8f3d4c" stroke="#40364b" stroke-width="1.5"/>
+              <path d="M-15-5C-13-16-1-15 0-5 4-18 18-14 16-3 24 2 13 14 5 9 0 20-13 13-9 6-19 6-21-1-15-5Z" fill="#c96a6c"/>
+              <path d="M-7-4C-5-12 6-12 8-4 15 0 7 10 0 6-9 11-14 0-7-4Z" fill="#df8b82" stroke="#9a4652" stroke-width="1"/>
+              <path d="M-2-4C3-8 9-1 4 3-1 7-7 0-2-4Z" fill="#b94f58"/>
+              <path d="M-13-10Q-7-17-2-11M7-14Q14-13 15-7" fill="none" stroke="#f2b4a0" stroke-width="1.5" stroke-linecap="round"/>
+            </symbol>
+            <symbol id="grassClump" viewBox="-20 -28 40 30">
+              <path d="M-18 0Q-18-16-7-22L-8-4Q-5-25 2-27L1-5Q8-23 15-19L7 0Z" fill="#657b68" stroke="#40364b" stroke-width="1.4" stroke-linejoin="round"/>
+              <path d="M-8-4Q-5-25 2-27L1-5 7 0H-4Z" fill="#9baa7f"/>
+            </symbol>
+            <symbol id="wheat" viewBox="-12 -65 24 68">
+              <path d="M-2 2-1-58 3-58 3 2Z" fill="#9b743c"/>
+              <path d="M1-61C-11-59-12-48-2-45-14-43-10-31 0-34 10-29 14-42 4-45 14-49 11-60 1-61Z" fill="#d7a64c" stroke="#40364b" stroke-width="1.2"/>
+              <path d="M1-58V-35M-5-53 1-48 7-54M-5-42 1-38 7-44" fill="none" stroke="#f0d48c" stroke-width="2" stroke-linecap="round"/>
+            </symbol>
+          </defs>
+
+          <!-- printed atlas ground -->
+          <rect width="1600" height="940" fill="#2c3958"/>
+          <path d="M0 85C230 10 362 96 520 66S829 18 990 88 1328 125 1600 32V0H0Z" fill="#384765"/>
+          <path d="M0 635C185 569 312 638 430 600S670 493 834 545 1110 620 1270 550 1490 500 1600 548V940H0Z" fill="#26324f"/>
+          <path d="M0 0H1600V940H0Z" fill="url(#graticule)"/>
+          <g fill="none" stroke="#aeb2b6" stroke-opacity=".12" stroke-width="1.2">
+            <ellipse cx="810" cy="470" rx="710" ry="332" transform="rotate(-9 810 470)"/>
+            <ellipse cx="810" cy="470" rx="580" ry="405" transform="rotate(18 810 470)" stroke-dasharray="3 12"/>
+            <path d="M68 489C385 391 526 493 784 448S1224 315 1535 405"/>
+            <path d="M60 522C370 440 590 563 840 505S1288 391 1530 467" stroke-dasharray="2 10"/>
+          </g>
+          <g id="starField" aria-hidden="true"></g>
+          <g aria-hidden="true" fill="none" stroke="#d2c8aa" stroke-width="1.5" stroke-opacity=".34">
+            <path d="M720 85 760 55 806 83 846 44 885 72"/>
+            <path d="M1428 422 1470 389 1513 414 1541 370"/>
+            <path d="M358 845 401 817 447 846 472 807"/>
+          </g>
+          <g fill="#d8cfb9" font-family="Georgia,serif" font-size="12" font-style="italic" opacity=".6" aria-hidden="true">
+            <text x="704" y="39">Via lactea · 23h 06</text>
+            <text x="1430" y="356">asterismus VIII</text>
+            <text x="342" y="884">méridien du retour</text>
+          </g>
+          <g transform="translate(1450 125)" aria-hidden="true">
+            <circle r="62" fill="#283550" stroke="#bfb395" stroke-opacity=".5"/>
+            <circle r="50" fill="none" stroke="#bfb395" stroke-opacity=".32" stroke-dasharray="2 6"/>
+            <path d="M0-51 9-9 0 0-9-9Z" fill="#d7a64c" stroke="#40364b" stroke-width="1.5"/>
+            <path d="M0 51 9 9 0 0-9 9Z" fill="#6b9993" stroke="#40364b" stroke-width="1.5"/>
+            <path d="M-51 0-9-9 0 0-9 9ZM51 0 9-9 0 0 9 9Z" fill="#c4b99d" stroke="#40364b" stroke-width="1.5"/>
+            <circle r="6" fill="#c96a5e" stroke="#40364b"/>
+            <text x="0" y="-70" text-anchor="middle" fill="#d8cfb9" font-size="13" font-family="Georgia,serif">N</text>
+          </g>
+          <g transform="translate(52 62)" aria-hidden="true">
+            <text fill="#e3d8bc" font-family="Georgia,serif" font-size="16" letter-spacing="4">CARTE DES RENCONTRES</text>
+            <text y="24" fill="#aeb4bd" font-size="11" letter-spacing="2"> atlas sensible · huit petites planètes · une seule histoire</text>
+            <path d="M0 39H304" stroke="#bfb395" stroke-opacity=".4"/>
+          </g>
+
+          <!-- route, revealed by travel -->
+          <path id="routeBase" fill="none" stroke="#151d35" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity=".72"/>
+          <path id="routeInk" fill="none" stroke="#d8cfb9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 13" opacity=".82"/>
+          <path id="routeTravel" fill="none" stroke="#e3b75e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <g id="routePins" aria-hidden="true"></g>
+
+          <!-- 01 B612 -->
+          <g class="station" id="station-0" transform="translate(180 680)" data-index="0" role="button" tabindex="0" aria-label="第1站 B612 星球">
+            <circle class="focus-ring" r="119"/>
+            <ellipse cy="31" rx="102" ry="44" fill="#171e38" opacity=".5"/>
+            <circle cy="8" r="88" fill="#405e68" stroke="#40364b" stroke-width="2.5"/>
+            <circle class="planet-main" r="87" fill="#6b9993" stroke="#40364b" stroke-width="2"/>
+            <g clip-path="url(#b612Clip)">
+              <path d="M-88-16Q-44-53-8-38T74-48L99-4Q52 21 21 9T-40 35-97 18Z" fill="#94b2a0"/>
+              <path d="M-80 45Q-27 13 13 39T91 20V89H-80Z" fill="#507b78"/>
+              <path d="M-64-55Q-30-73 2-67M30 59Q58 47 78 48" fill="none" stroke="#d7cfab" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+              <g fill="#d9c994" opacity=".55"><circle cx="-54" cy="18" r="4"/><circle cx="55" cy="-23" r="5"/><circle cx="26" cy="62" r="3"/></g>
+            </g>
+            <g class="standup" filter="url(#smallShadow)">
+              <g transform="translate(-48 -6)">
+                <path d="M-28 8-16-42Q0-53 16-42L29 8Z" fill="#9b5c4f" stroke="#40364b" stroke-width="2"/>
+                <path d="M-16-42Q0-33 16-42L11-51Q0-59-11-51Z" fill="#563f4a" stroke="#40364b" stroke-width="2"/>
+                <path d="M-19-9 19-9 24 8H-25Z" fill="#c07b5d"/>
+                <path d="M-12-34-17-15" stroke="#e4ad79" stroke-width="4" stroke-linecap="round"/>
+              </g>
+              <g transform="translate(-2 3) scale(.72)">
+                <path d="M-28 8-16-42Q0-53 16-42L29 8Z" fill="#a66c57" stroke="#40364b" stroke-width="2.5"/>
+                <path d="M-16-42Q0-34 16-42L11-50Q0-57-11-50Z" fill="#5b4650" stroke="#40364b" stroke-width="2.5"/>
+                <path d="M-20-8H20L25 8H-25Z" fill="#d19a69"/>
+              </g>
+              <g transform="translate(48 15) scale(.55)">
+                <path d="M-28 8-16-42Q0-53 16-42L29 8Z" fill="#81655b" stroke="#40364b" stroke-width="3"/>
+                <path d="M-16-42Q0-34 16-42L11-50Q0-57-11-50Z" fill="#514653" stroke="#40364b" stroke-width="3"/>
+              </g>
+              <g transform="translate(-50 -68)">
+                <g class="paper-life" data-life="smoke" data-phase="0">
+                  <path d="M0 13C-16 7-13-7-2-7-9-24 13-27 15-12 31-10 28 8 13 9Z" fill="#b8b3ab" stroke="#40364b" stroke-width="1.6"/>
+                  <path d="M-2-7Q7-17 15-12 26-8 18 2" fill="none" stroke="#e1d7c1" stroke-width="3" stroke-linecap="round"/>
+                </g>
+              </g>
+              <g transform="translate(20 -23)">
+                <path d="M-4 42 0 4 5 42Z" fill="#647a58" stroke="#40364b" stroke-width="1.4"/>
+                <use href="#roseBloom" x="-18" y="-26" width="43" height="43"/>
+                <path d="M-26 43V8Q-25-29 0-38 26-28 27 8V43Z" fill="#aac6c2" fill-opacity=".25" stroke="#d9e1d5" stroke-width="2.4"/>
+                <path d="M-17 31V5Q-16-16-7-24" fill="none" stroke="#f0ead7" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+                <path d="M-31 44Q0 37 32 44L29 51H-28Z" fill="#a17e59" stroke="#40364b" stroke-width="1.8"/>
+              </g>
+              <path d="M-72 31Q-79 5-64-4L-60 22Q-52-4-43 0L-54 34Z" fill="#657b58" stroke="#40364b" stroke-width="1.5"/>
+            </g>
+          </g>
+
+          <!-- 02 Rose garden -->
+          <g class="station" id="station-1" transform="translate(220 390)" data-index="1" role="button" tabindex="0" aria-label="第2站 玫瑰园">
+            <circle class="focus-ring" r="126"/>
+            <ellipse cy="37" rx="108" ry="48" fill="#171e38" opacity=".5"/>
+            <ellipse cy="8" rx="101" ry="66" fill="#4e625a" stroke="#40364b" stroke-width="2.5"/>
+            <ellipse class="planet-main" rx="101" ry="65" fill="#82977e" stroke="#40364b" stroke-width="2"/>
+            <path d="M-92 15Q-45-15 3 1T91-12Q83 41 24 57-62 61-92 15Z" fill="#a6ad84"/>
+            <path d="M-69 30Q-15 5 65 22" fill="none" stroke="#d9cda9" stroke-width="8" stroke-linecap="round" stroke-dasharray="2 17"/>
+            <g class="standup" filter="url(#smallShadow)">
+              <g transform="translate(-48 -19)">
+                <path d="M-29 30V-40Q0-83 29-40V30H20V-37Q0-65-20-37V30Z" fill="#9a7157" stroke="#40364b" stroke-width="2"/>
+                <path d="M-26-42Q0-69 26-42" fill="none" stroke="#d9b489" stroke-width="5"/>
+                <use href="#roseBloom" x="-28" y="-66" width="35" height="35"/>
+                <use href="#roseBloom" x="5" y="-58" width="31" height="31"/>
+              </g>
+              <g transform="translate(17 -24)">
+                <path d="M-3 52 0 2 5 52Z" fill="#5e7959" stroke="#40364b" stroke-width="1.5"/>
+                <path d="M0 29Q-22 20-17 11-1 13 2 26M2 20Q19 6 24 16 18 28 3 29" fill="#6d8b68" stroke="#40364b" stroke-width="1.5"/>
+                <use href="#roseBloom" x="-25" y="-32" width="52" height="52"/>
+                <path d="M-34 53V5Q-32-42 1-52 35-39 36 5V53Z" fill="#b4cfcb" fill-opacity=".22" stroke="#d8dfd2" stroke-width="2.5"/>
+                <path d="M-23 39V1Q-22-25-11-35" fill="none" stroke="#f0ead7" stroke-width="3.5" stroke-linecap="round" opacity=".8"/>
+                <path d="M-40 54Q0 46 41 54L38 62H-37Z" fill="#9a7452" stroke="#40364b" stroke-width="2"/>
+              </g>
+              <g transform="translate(70 9) rotate(-9)">
+                <path d="M-19-14H14L20 15Q0 25-22 14Z" fill="#69918c" stroke="#40364b" stroke-width="2"/>
+                <path d="M13-8Q36-15 37-2L20 5" fill="none" stroke="#40364b" stroke-width="7" stroke-linecap="round"/>
+                <path d="M-17-11Q-34-29-39-9L-22 3" fill="none" stroke="#40364b" stroke-width="6"/>
+                <path d="M-12-8H7" stroke="#c2d1b6" stroke-width="3" stroke-linecap="round"/>
+              </g>
+              <use href="#grassClump" x="-96" y="-9" width="43" height="37"/>
+              <use href="#grassClump" x="51" y="26" width="39" height="34"/>
+              <g transform="translate(83 -73)"><g class="paper-life" data-life="petal" data-phase="1.7"><path d="M0 0Q13-8 15 4 7 14 0 0Z" fill="#d8877e" stroke="#40364b" stroke-width="1"/></g></g>
+              <g transform="translate(-91 -87)"><g class="paper-life" data-life="petal" data-phase="3.1"><path d="M0 0Q10-7 13 3 6 12 0 0Z" fill="#c96a6c" stroke="#40364b" stroke-width="1"/></g></g>
+            </g>
+          </g>
+
+          <!-- 03 King -->
+          <g class="station" id="station-2" transform="translate(500 205)" data-index="2" role="button" tabindex="0" aria-label="第3站 国王星球">
+            <circle class="focus-ring" r="128"/>
+            <ellipse cy="43" rx="109" ry="46" fill="#171e38" opacity=".5"/>
+            <ellipse cy="10" rx="99" ry="65" fill="#514d71" stroke="#40364b" stroke-width="2.5"/>
+            <ellipse class="planet-main" rx="99" ry="64" fill="#746c9a" stroke="#40364b" stroke-width="2"/>
+            <path d="M-89 8Q-37-23 6-4T88-17L83 28Q28 65-42 47Z" fill="#9286aa"/>
+            <path d="M-71 36Q-9 7 66 28" fill="none" stroke="#c7b5c3" stroke-width="4" stroke-dasharray="16 8" opacity=".65"/>
+            <g class="standup" filter="url(#smallShadow)">
+              <g transform="translate(0 -33)">
+                <path d="M-48 47V-54Q-48-72-30-72H30Q48-72 48-54V47Z" fill="#6b4152" stroke="#40364b" stroke-width="2.5"/>
+                <path d="M-38 40V-52Q0-66 38-52V40Z" fill="#a4515a"/>
+                <path d="M-54-59-43-83-28-70-14-88 0-70 17-88 31-70 45-83 54-58Z" fill="#d7a64c" stroke="#40364b" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M-47-59H47" stroke="#f0d48c" stroke-width="4"/>
+                <path d="M-60 47H60V61H-60Z" fill="#9b714f" stroke="#40364b" stroke-width="2"/>
+                <path d="M-67 61H67V72H-67Z" fill="#c39a65" stroke="#40364b" stroke-width="2"/>
+              </g>
+              <g transform="translate(0 -48)">
+                <path d="M-30 77Q-42 35-28 4L-18-8H18L29 5Q42 36 31 77Z" fill="#f0e2c4" stroke="#40364b" stroke-width="2"/>
+                <path d="M-24 73Q-31 30-18 4H18Q31 30 24 73Z" fill="#a44f58"/>
+                <g fill="#40364b"><circle cx="-30" cy="25" r="4"/><circle cx="31" cy="37" r="4"/><circle cx="-27" cy="54" r="4"/><circle cx="25" cy="66" r="4"/></g>
+                <circle cy="-18" r="22" fill="#d6ad86" stroke="#40364b" stroke-width="2"/>
+                <path d="M-22-24Q-15-47 0-38 17-47 24-23L14-29 3-25-9-31Z" fill="#d5c8b3" stroke="#40364b" stroke-width="1.5"/>
+                <path d="M-12-5Q0 12 12-5L8 11 0 18-9 10Z" fill="#e7d9c0" stroke="#40364b" stroke-width="1.5"/>
+                <circle cx="-7" cy="-19" r="2" fill="#40364b"/><circle cx="8" cy="-19" r="2" fill="#40364b"/>
+                <path d="M-18-38-15-55-5-45 1-60 9-45 18-54 18-36Z" fill="#d7a64c" stroke="#40364b" stroke-width="1.6"/>
+                <path d="M-26 10-53 45" stroke="#40364b" stroke-width="7" stroke-linecap="round"/>
+                <circle cx="-55" cy="47" r="6" fill="#d7a64c" stroke="#40364b" stroke-width="1.5"/>
+              </g>
+              <use href="#cutStar" x="60" y="-91" width="33" height="33"/>
+            </g>
+          </g>
+
+          <!-- 04 Conceited man -->
+          <g class="station" id="station-3" transform="translate(870 190)" data-index="3" role="button" tabindex="0" aria-label="第4站 爱慕虚荣者星球">
+            <circle class="focus-ring" r="125"/>
+            <ellipse cy="43" rx="106" ry="45" fill="#171e38" opacity=".5"/>
+            <ellipse cy="9" rx="96" ry="63" fill="#785a70" stroke="#40364b" stroke-width="2.5"/>
+            <ellipse class="planet-main" rx="96" ry="62" fill="#a97c8c" stroke="#40364b" stroke-width="2"/>
+            <path d="M-90 9Q-45-24 1-3T87-17L80 30Q8 63-52 38Z" fill="#c49aa1"/>
+            <g class="standup" filter="url(#smallShadow)">
+              <path d="M-75 32Q0 10 75 32L66 49Q0 33-66 49Z" fill="#936747" stroke="#40364b" stroke-width="2"/>
+              <path d="M-62 30Q0 15 62 30" fill="none" stroke="#d2a36e" stroke-width="6" stroke-dasharray="20 5"/>
+              <g transform="translate(-8 -26)">
+                <path d="M-19 58-14 7H16L22 58Z" fill="#6b7186" stroke="#40364b" stroke-width="2"/>
+                <path d="M-14 8 0 22 16 8 10 42H-9Z" fill="#e4d5b8"/>
+                <path d="M-14 58-19 79H-4L2 58M14 58 16 79H31L23 58" fill="#4d4c62" stroke="#40364b" stroke-width="2"/>
+                <circle cy="-10" r="21" fill="#d6ad86" stroke="#40364b" stroke-width="2"/>
+                <path d="M-18-16Q0-34 18-15L12-28-6-30Z" fill="#6e4c47"/>
+                <circle cx="-6" cy="-10" r="2" fill="#40364b"/><circle cx="7" cy="-10" r="2" fill="#40364b"/>
+                <path d="M-5 0Q2 4 8-1" fill="none" stroke="#8b5150" stroke-width="1.8"/>
+                <path d="M-43-32Q0-43 43-31L36-22Q0-14-37-22Z" fill="#5d526c" stroke="#40364b" stroke-width="2"/>
+                <path d="M-25-34-18-78Q0-89 20-77L27-34Z" fill="#746c9a" stroke="#40364b" stroke-width="2"/>
+                <path d="M-18-63H22" stroke="#c96a5e" stroke-width="8"/>
+                <path d="M-15 13-48 38M15 13 48 26" stroke="#d6ad86" stroke-width="8" stroke-linecap="round"/>
+                <path d="M-51 36Q-58 24-64 32L-57 43M50 25Q60 15 64 25L56 34" fill="#d6ad86" stroke="#40364b" stroke-width="1.5"/>
+              </g>
+              <g transform="translate(66 -45) rotate(8)">
+                <path d="M-23 67-18-45Q0-61 19-45L24 67Z" fill="#a17e59" stroke="#40364b" stroke-width="3"/>
+                <path d="M-13 53-11-38Q0-46 11-38L14 53Z" fill="#9db1b2" stroke="#e3d8bc" stroke-width="2"/>
+                <path d="M-7-27 5-37M-8-9 10-25" stroke="#dbe0d2" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+              </g>
+              <g transform="translate(-78 -64) rotate(-18)"><path d="M0 22Q-14 7-6-2L0 8 1-14Q8-18 9-8L10 5 17-7Q24-5 19 5L14 22Z" fill="#d6ad86" stroke="#40364b" stroke-width="1.7"/></g>
+            </g>
+          </g>
+
+          <!-- 05 Businessman -->
+          <g class="station" id="station-4" transform="translate(1270 330)" data-index="4" role="button" tabindex="0" aria-label="第5站 商人星球">
+            <circle class="focus-ring" r="137"/>
+            <ellipse cy="48" rx="116" ry="51" fill="#171e38" opacity=".5"/>
+            <ellipse cy="10" rx="106" ry="69" fill="#7e654e" stroke="#40364b" stroke-width="2.5"/>
+            <ellipse class="planet-main" rx="106" ry="68" fill="#aa885c" stroke="#40364b" stroke-width="2"/>
+            <path d="M-96 2Q-47-25 0-8T97-19L90 30Q30 72-53 44Z" fill="#c7a775"/>
+            <g fill="#e1c99b" opacity=".55"><circle cx="-73" cy="17" r="4"/><circle cx="68" cy="30" r="5"/><circle cx="45" cy="-38" r="3"/></g>
+            <g class="standup" filter="url(#smallShadow)">
+              <g transform="translate(-14 -72)">
+                <circle cy="-10" r="22" fill="#c99d7d" stroke="#40364b" stroke-width="2"/>
+                <path d="M-23-16Q0-42 24-15L17-29-12-32Z" fill="#596b65" stroke="#40364b" stroke-width="1.5"/>
+                <path d="M-27-20Q0-34 28-19L26-12Q0-20-27-12Z" fill="#78917c" stroke="#40364b" stroke-width="1.5"/>
+                <circle cx="-7" cy="-8" r="2" fill="#40364b"/><circle cx="7" cy="-8" r="2" fill="#40364b"/>
+                <path d="M-24 17Q0 2 25 18L29 61H-29Z" fill="#6d7a73" stroke="#40364b" stroke-width="2"/>
+                <path d="M-9 12 0 27 10 12" fill="#e4d5b8"/>
+              </g>
+              <g transform="translate(-6 4)">
+                <path d="M-75-22H70L82 42H-83Z" fill="#9a684c" stroke="#40364b" stroke-width="2.5"/>
+                <path d="M-75-22-58-37H83L70-22Z" fill="#c28d60" stroke="#40364b" stroke-width="2"/>
+                <path d="M70-22 83-37 94 28 82 42Z" fill="#765146" stroke="#40364b" stroke-width="2"/>
+                <path d="M-54-28 16-28 25-8-48-7Z" fill="#e8ddbf" stroke="#40364b" stroke-width="1.5"/>
+                <path d="M-42-22H10M-37-16H15" stroke="#7b6d68" stroke-width="1.5"/>
+                <path d="M-65 8H64M-58 24H70" stroke="#d1a474" stroke-width="3"/>
+                <path d="M-52 42-56 65M58 42 62 65" stroke="#40364b" stroke-width="8" stroke-linecap="round"/>
+              </g>
+              <g transform="translate(67 -43)">
+                <path d="M-22 49-26-8Q0-20 26-8L22 49Z" fill="#a9c2bb" fill-opacity=".45" stroke="#40364b" stroke-width="2"/>
+                <path d="M-28-10H28V0H-28Z" fill="#8a674d" stroke="#40364b" stroke-width="1.5"/>
+                <use href="#cutStar" x="-17" y="3" width="28" height="28"/>
+                <use href="#cutStar" x="-3" y="18" width="25" height="25"/>
+                <use href="#cutStar" x="-20" y="26" width="24" height="24"/>
+              </g>
+              <g transform="translate(-77 -42)">
+                <rect x="-22" y="-22" width="45" height="38" rx="4" fill="#5f6765" stroke="#40364b" stroke-width="2"/>
+                <g fill="#d7a64c"><circle cx="-12" cy="-12" r="4"/><circle cx="0" cy="-12" r="4"/><circle cx="12" cy="-12" r="4"/><circle cx="-12" cy="0" r="4"/><circle cx="0" cy="0" r="4"/><circle cx="12" cy="0" r="4"/></g>
+                <path d="M-16 17H18" stroke="#40364b" stroke-width="6" stroke-linecap="round"/>
+              </g>
+              <use href="#cutStar" x="-103" y="-118" width="33" height="33"/>
+              <use href="#cutStar" x="42" y="-137" width="29" height="29"/>
+            </g>
+          </g>
+
+          <!-- 06 Lamplighter -->
+          <g class="station" id="station-5" transform="translate(1340 650)" data-index="5" role="button" tabindex="0" aria-label="第6站 点灯人星球">
+            <circle class="focus-ring" r="139"/>
+            <ellipse cy="45" rx="110" ry="49" fill="#171e38" opacity=".56"/>
+            <ellipse cy="10" rx="99" ry="65" fill="#384d66" stroke="#40364b" stroke-width="2.5"/>
+            <ellipse class="planet-main" rx="99" ry="64" fill="#587488" stroke="#40364b" stroke-width="2"/>
+            <path d="M-91 9Q-35-21 10-4T91-17L82 30Q11 68-56 39Z" fill="#779391"/>
+            <path d="M-77 32Q-5 1 76 27" fill="none" stroke="#c8c39e" stroke-width="4" stroke-dasharray="7 10" opacity=".7"/>
+            <g class="standup" filter="url(#smallShadow)">
+              <g transform="translate(29 -37)">
+                <circle class="lamp-aura" cy="-91" r="79" fill="url(#lampGlow)" opacity=".62"/>
+                <path d="M-8 93-5-66H6L10 93Z" fill="#4b4853" stroke="#40364b" stroke-width="2"/>
+                <path d="M-23 94H25L18 105H-18Z" fill="#a37b52" stroke="#40364b" stroke-width="2"/>
+                <path d="M-27-62-19-110H20L28-62Z" fill="#d9a94f" stroke="#40364b" stroke-width="2.5"/>
+                <path class="lamp-pane" d="M-17-65-12-101H12L18-65Z" fill="#f3cc76"/>
+                <path d="M-19-110 0-126 20-110Z" fill="#5b5050" stroke="#40364b" stroke-width="2"/>
+                <path d="M-30-61H30V-54H-30Z" fill="#6b5550" stroke="#40364b" stroke-width="2"/>
+                <path d="M0-104V-67M-14-100 14-70M14-100-14-70" stroke="#8a674d" stroke-width="2" opacity=".65"/>
+                <path d="M-16-98-11-76" stroke="#f5ebd7" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+              </g>
+              <g transform="translate(-40 -12)">
+                <path d="M-20 56-17 1H17L22 56Z" fill="#687e79" stroke="#40364b" stroke-width="2"/>
+                <path d="M-17 3 0 18 17 3 10 34H-10Z" fill="#e3d6b8"/>
+                <path d="M-16 55-20 72H-5L1 55M14 55 16 72H30L23 55" fill="#484c58" stroke="#40364b" stroke-width="2"/>
+                <circle cy="-16" r="21" fill="#d0a27e" stroke="#40364b" stroke-width="2"/>
+                <path d="M-23-21Q0-40 23-20V-12H-23Z" fill="#536b6b" stroke="#40364b" stroke-width="2"/>
+                <path d="M-28-13H29" stroke="#40364b" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="-6" cy="-15" r="2" fill="#40364b"/><circle cx="7" cy="-15" r="2" fill="#40364b"/>
+                <path d="M16 7 49-34" stroke="#d0a27e" stroke-width="8" stroke-linecap="round"/>
+                <path d="M47-35 58-51" stroke="#8b6449" stroke-width="5" stroke-linecap="round"/>
+                <path d="M56-51Q65-63 68-51L61-43Z" fill="#e3b75e" stroke="#40364b" stroke-width="1.5"/>
+                <path d="M-18 5-38 35" stroke="#d0a27e" stroke-width="8" stroke-linecap="round"/>
+                <rect x="-51" y="28" width="23" height="16" rx="2" fill="#b96a55" stroke="#40364b" stroke-width="1.5"/>
+              </g>
+              <path d="M-83 38Q0 9 85 35" fill="none" stroke="#d7a64c" stroke-width="2" stroke-dasharray="2 9" opacity=".65"/>
+            </g>
+          </g>
+
+          <!-- 07 Fox meadow -->
+          <g class="station" id="station-6" transform="translate(970 790)" data-index="6" role="button" tabindex="0" aria-label="第7站 狐狸的草原">
+            <circle class="focus-ring" r="144"/>
+            <ellipse cy="38" rx="123" ry="51" fill="#171e38" opacity=".52"/>
+            <ellipse cy="10" rx="113" ry="69" fill="#536557" stroke="#40364b" stroke-width="2.5"/>
+            <ellipse class="planet-main" rx="113" ry="68" fill="#83977b" stroke="#40364b" stroke-width="2"/>
+            <path d="M-105 3Q-53-24 3-5T103-17L95 31Q25 70-60 46Z" fill="#a4ac7d"/>
+            <path d="M-91 33Q-25 4 83 28" fill="none" stroke="#d3be78" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 15"/>
+            <g class="standup" filter="url(#smallShadow)">
+              <use href="#wheat" x="-100" y="-87" width="33" height="91" transform="rotate(-9 -84 0)"/>
+              <use href="#wheat" x="-78" y="-107" width="35" height="98" transform="rotate(6 -60 0)"/>
+              <use href="#wheat" x="-54" y="-79" width="29" height="83"/>
+              <use href="#wheat" x="57" y="-95" width="35" height="98" transform="rotate(8 74 0)"/>
+              <use href="#wheat" x="79" y="-76" width="30" height="84" transform="rotate(-6 93 0)"/>
+              <g transform="translate(2 -13)">
+                <path d="M20 38Q82 47 91 7 96-18 71-19 79 3 56 6 36 3 20 38Z" fill="#b96245" stroke="#40364b" stroke-width="2.3"/>
+                <path d="M61 7Q79 5 82-14 99-11 91 8 83 33 55 34Z" fill="#ead9b9" stroke="#40364b" stroke-width="1.7"/>
+                <path d="M-39 37Q-49 2-27-22H16Q42-2 38 38Z" fill="#c8734c" stroke="#40364b" stroke-width="2"/>
+                <path d="M-29 34-30 57H-13L-4 34M20 34 22 57H39L34 32" fill="#a55342" stroke="#40364b" stroke-width="2"/>
+                <path d="M-34-19-42-62-13-43Q2-51 17-41L43-61 36-17Q29 9 1 12-28 8-34-19Z" fill="#cf7d50" stroke="#40364b" stroke-width="2.2" stroke-linejoin="round"/>
+                <path d="M-35-51-18-39-31-32ZM35-50 18-38 31-31Z" fill="#774b50"/>
+                <path d="M-27-14Q0 7 29-14L17 9 1 17-16 8Z" fill="#edd9b7"/>
+                <circle cx="-14" cy="-19" r="3" fill="#40364b"/><circle cx="16" cy="-19" r="3" fill="#40364b"/>
+                <path d="M-4-2 5-2 1 4Z" fill="#40364b"/>
+                <path d="M-22 16Q0 28 24 14L18 30 0 35-17 28Z" fill="#e1a45e"/>
+              </g>
+              <use href="#grassClump" x="-106" y="21" width="43" height="38"/>
+              <use href="#grassClump" x="72" y="24" width="42" height="37"/>
+              <path d="M-23 49Q0 38 27 48L20 59H-18Z" fill="#8a8170" stroke="#40364b" stroke-width="1.5"/>
+              <g fill="#e9c96e" stroke="#40364b" stroke-width="1" class="fireflies">
+                <path d="M-95-102Q-89-112-84-102-89-92-95-102Z"/>
+                <path d="M91-112Q97-122 102-112 97-102 91-112Z"/>
+                <path d="M61-143Q66-151 71-143 66-135 61-143Z"/>
+              </g>
+            </g>
+          </g>
+
+          <!-- 08 Earth desert -->
+          <g class="station" id="station-7" transform="translate(590 740)" data-index="7" role="button" tabindex="0" aria-label="第8站 地球沙漠">
+            <circle class="focus-ring" r="157"/>
+            <ellipse cy="42" rx="140" ry="56" fill="#171e38" opacity=".52"/>
+            <path d="M-132 14Q-120-61-45-75 36-89 103-45L132 11Q121 73 36 83-70 91-132 14Z" fill="#9a7657" stroke="#40364b" stroke-width="2.5"/>
+            <path class="planet-main" d="M-132 4Q-120-70-45-84 36-98 103-54L132 1Q121 63 36 73-70 81-132 4Z" fill="#caa36b" stroke="#40364b" stroke-width="2"/>
+            <path d="M-119 15Q-55-20 6 3T118-5Q100 54 30 63-70 71-119 15Z" fill="#dfbd7e"/>
+            <path d="M-107 40Q-43 13 17 34T105 24M-82-41Q-26-61 36-47" fill="none" stroke="#f0d69a" stroke-width="5" stroke-linecap="round" opacity=".65"/>
+            <g class="standup" filter="url(#smallShadow)">
+              <path d="M-112 15Q-76-61-8-45 30-40 48 12Z" fill="#b78659" stroke="#40364b" stroke-width="2"/>
+              <path d="M-99 12Q-61-39-10-30 13-26 29 10Z" fill="#d2a669"/>
+              <path d="M-92 4Q-56-29-18-22" fill="none" stroke="#eac88d" stroke-width="4" stroke-linecap="round"/>
+              <path d="M25 17Q57-47 113-18L124 20Z" fill="#b98557" stroke="#40364b" stroke-width="2"/>
+              <path d="M43 13Q70-26 108-13" fill="none" stroke="#e8c185" stroke-width="4" stroke-linecap="round"/>
+              <g transform="translate(37 -22)">
+                <path d="M-36 51V-38M36 51V-38" stroke="#594b4a" stroke-width="10" stroke-linecap="round"/>
+                <path d="M-47-39H47" stroke="#765646" stroke-width="11" stroke-linecap="round"/>
+                <path d="M-42-45H42" stroke="#c69a69" stroke-width="3" stroke-linecap="round"/>
+                <path d="M0-38V9" stroke="#40364b" stroke-width="3"/>
+                <path d="M-12 7H12L9 28H-9Z" fill="#71827d" stroke="#40364b" stroke-width="2"/>
+                <path d="M-46 48Q0 30 46 48V66Q0 82-46 66Z" fill="#8f8170" stroke="#40364b" stroke-width="2"/>
+                <ellipse cy="49" rx="46" ry="17" fill="#c3b295" stroke="#40364b" stroke-width="2"/>
+                <ellipse cy="50" rx="28" ry="9" fill="#33485b"/>
+                <path d="M-44 58-25 52M-10 70 7 63M25 67 42 58" stroke="#6f655e" stroke-width="3"/>
+              </g>
+              <g transform="translate(-62 8) rotate(-8)">
+                <path d="M-47 4 32-8 51 2 24 12-39 18Z" fill="#879795" stroke="#40364b" stroke-width="2"/>
+                <path d="M-12 1 2-37 18-38 13 2Z" fill="#b7b9a6" stroke="#40364b" stroke-width="2"/>
+                <path d="M-6-2-32-23-42-20-25 7Z" fill="#6d8386" stroke="#40364b" stroke-width="2"/>
+                <path d="M34-7 42-28 51-25 49 1Z" fill="#c96a5e" stroke="#40364b" stroke-width="1.8"/>
+                <circle cx="-25" cy="18" r="8" fill="#4e4a50" stroke="#40364b" stroke-width="2"/>
+                <circle cx="26" cy="11" r="7" fill="#4e4a50" stroke="#40364b" stroke-width="2"/>
+                <path d="M-50 3H-65" stroke="#40364b" stroke-width="4"/>
+                <path d="M-67-13V16" stroke="#a58d70" stroke-width="5" stroke-linecap="round"/>
+              </g>
+              <path d="M82 35C112 20 112 53 88 49S67 31 82 29" fill="none" stroke="#9b8749" stroke-width="6" stroke-linecap="round"/>
+              <path d="M79 28 87 25 84 34Z" fill="#d7a64c" stroke="#40364b" stroke-width="1"/>
+              <g transform="translate(-111 -34)"><g class="paper-life" data-life="dust" data-phase="2"><path d="M0 0Q18-7 35 0" fill="none" stroke="#ead09a" stroke-width="3" stroke-linecap="round"/></g></g>
+              <g transform="translate(72 -81)"><g class="paper-life" data-life="dust" data-phase="4"><path d="M0 0Q13-5 28 0" fill="none" stroke="#ead09a" stroke-width="2.5" stroke-linecap="round"/></g></g>
+            </g>
+          </g>
+
+          <!-- moving paper aircraft -->
+          <g id="vehicleShadow" aria-hidden="true"><ellipse rx="48" ry="15" fill="#141b31" opacity=".5"/></g>
+          <g id="vehicle" aria-label="小王子乘坐的纸艺飞行器">
+            <g id="vehicleFlip">
+              <path d="M-56 6-73-12-68 12-52 20Z" fill="#9a5d52" stroke="#40364b" stroke-width="2"/>
+              <path d="M-45-4-23-21 27-18 53-2 34 20-28 22Z" fill="#e5d7b7" stroke="#40364b" stroke-width="2.2"/>
+              <path d="M-45-4 2 3 53-2 34 20-28 22Z" fill="#c6a77c"/>
+              <path d="M-32 10-66 31-18 27 7 10Z" fill="#6b9993" stroke="#40364b" stroke-width="2"/>
+              <path d="M-27 15-54 26-20 23" fill="none" stroke="#b8d0b6" stroke-width="3" stroke-linecap="round"/>
+              <path d="M9 5 36 29 60 23 32 2Z" fill="#c96a5e" stroke="#40364b" stroke-width="2"/>
+              <path d="M28 9 44 23 54 21" fill="none" stroke="#edaa8e" stroke-width="3" stroke-linecap="round"/>
+              <path d="M-27-10Q-18-35 12-31L26-12Z" fill="#587d7b" stroke="#40364b" stroke-width="2"/>
+              <path d="M-16-13Q-10-27 4-25" fill="none" stroke="#a9c7b7" stroke-width="3" stroke-linecap="round"/>
+              <g transform="translate(-2 -27)">
+                <path d="M-13 20-10-2H12L18 20Z" fill="#6f8d68" stroke="#40364b" stroke-width="1.8"/>
+                <circle cx="0" cy="-14" r="15" fill="#dfb28a" stroke="#40364b" stroke-width="1.7"/>
+                <path d="M-15-17Q-20-30-8-29L-4-35 2-29 10-34 12-26 20-25 14-15 6-23-3-20Z" fill="#e1b84f" stroke="#40364b" stroke-width="1.5" stroke-linejoin="round"/>
+                <circle cx="5" cy="-13" r="1.8" fill="#40364b"/>
+                <path d="M9-6Q13-5 14-8" fill="none" stroke="#a65e58" stroke-width="1.3"/>
+                <path d="M-10 0-25 5-17 10 2 4" fill="#d7a64c" stroke="#40364b" stroke-width="1.5"/>
+                <g id="scarf" transform="translate(-20 5)"><path d="M0 0-28-7-46 2-29 6-45 15-20 11 2 6Z" fill="#d7a64c" stroke="#40364b" stroke-width="1.5"/><path d="M-27-4-20 9" stroke="#f0d48c" stroke-width="2"/></g>
+              </g>
+              <path d="M46-5 57-2 48 4Z" fill="#d7a64c" stroke="#40364b" stroke-width="1.2"/>
+              <use href="#cutStar" x="30" y="-13" width="22" height="22"/>
+              <g transform="translate(-66 -5)">
+                <circle r="5" fill="#a97b4c" stroke="#40364b" stroke-width="1.5"/>
+                <g id="propeller"><path d="M-4-4Q-15-29-4-31 5-28 4-4ZM4 4Q15 29 4 31-5 28-4 4Z" fill="#d8c9a9" stroke="#40364b" stroke-width="1.5"/></g>
+              </g>
+            </g>
+          </g>
+
+          <!-- near cut-paper stars, softly out of focus -->
+          <g filter="url(#farBlur)" opacity=".45" aria-hidden="true">
+            <use href="#cutStar" x="-18" y="822" width="112" height="112" transform="rotate(16 38 878)"/>
+            <use href="#cutStar" x="1490" y="805" width="132" height="132" transform="rotate(-14 1556 871)"/>
+          </g>
+          <rect width="1600" height="940" filter="url(#mapFibre)" opacity=".17" style="mix-blend-mode:soft-light" pointer-events="none"/>
+          <g fill="#bdb49e" font-family="Georgia,serif" font-size="11" opacity=".62" aria-hidden="true">
+            <text x="49" y="918">LONGITUDE 06° 12′ · ÉDITION DES ÉTOILES</text>
+            <text x="1547" y="918" text-anchor="end">PLANCHE VIII / FIN DU VOYAGE</text>
+          </g>
+        </svg>
+      </div>
+      <div class="map-caption"><span class="desktop-hint">点击旗帜或场景，即可让飞行器靠站 · 空格暂停 · ← → 切换</span><span class="mobile-pan">左右拖动星图 · 轻点旗帜靠站</span></div>
+    </section>
+
+    <aside class="story-sheet" aria-label="旅行手记">
+      <div class="story-top"><span class="story-kicker">旅行手记 · CARNET</span><span class="story-count" id="storyCount">01 / 08</span></div>
+      <div class="story-content" id="storyContent" aria-live="polite" aria-atomic="true">
+        <svg class="story-symbol" id="storySymbol" viewBox="0 0 60 60" aria-hidden="true"><use id="storySymbolUse" href="#cutStar" x="4" y="4" width="52" height="52"/></svg>
+        <h2 id="storyTitle">B612 星球</h2>
+        <p class="story-theme" id="storyTheme">起点 · 纯真与告别</p>
+        <p class="story-copy" id="storyCopy">把三座火山打扫干净，再替玫瑰罩上玻璃。离开之前，他仍惦记那朵骄傲的花。</p>
+        <p class="story-whisper" id="storyWhisper">“离开并不是忘记，而是开始学习如何想念。”</p>
+      </div>
+      <div class="story-bottom">
+        <p id="journeyStatus">飞行器正在整理围巾，准备出发。</p>
+        <div class="chapter-dots" id="chapterDots" aria-hidden="true"><span class="active"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="journey-controls" aria-label="旅行控制台">
+    <div class="transport">
+      <div class="button-row">
+        <button class="btn icon" id="prevBtn" title="上一站（左方向键）" aria-label="上一站"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13 3 5 10 13 17Z" fill="currentColor"/></svg></button>
+        <button class="btn primary" id="playBtn"><svg viewBox="0 0 20 20" aria-hidden="true"><path id="playIcon" d="M5 3H8V17H5ZM12 3H15V17H12Z" fill="currentColor"/></svg><span id="playLabel">暂停旅程</span></button>
+        <button class="btn icon" id="nextBtn" title="下一站（右方向键）" aria-label="下一站"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3 15 10 7 17Z" fill="currentColor"/></svg></button>
+        <button class="btn icon" id="restartBtn" title="从 B612 重新出发（Home）" aria-label="重新出发"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15 7V2L12 5A7 7 0 1 0 17 10H14A4 4 0 1 1 10 6L7 9V4H15Z" fill="currentColor"/></svg></button>
+      </div>
+      <div class="progress-wrap">
+        <label class="sr-only" for="progressRange">旅行进度</label>
+        <input id="progressRange" type="range" min="0" max="1000" value="0" step="1" aria-valuetext="起点 B612 星球">
+        <output id="progressText" for="progressRange">00%</output>
+      </div>
+    </div>
+    <nav class="route-nav" id="routeNav" aria-label="八站路线"></nav>
+  </footer>
+</div>
+<noscript><div class="noscript">请启用 JavaScript，让小王子乘飞行器沿星图旅行。八处纸艺场景仍可静态欣赏。</div></noscript>
+
+<script>
+(() => {
+  'use strict';
+  const NS = 'http://www.w3.org/2000/svg';
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const stations = [
+    { name:'B612 星球', short:'B612 星球', theme:'起点 · 纯真与告别', copy:'把三座火山打扫干净，再替玫瑰罩上玻璃。离开之前，他仍惦记那朵骄傲的花。', whisper:'离开并不是忘记，而是开始学习如何想念。', point:[290,770], flag:{x:72,y:-122,side:'right',w:128}, symbol:'star' },
+    { name:'玫瑰园', short:'玫瑰园', theme:'第二站 · 爱与独一无二的牵挂', copy:'花儿沉默，刺却明亮。他学会把任性读成依恋，把告别读成舍不得。', whisper:'被耐心照料过的一朵花，从此不同于满园玫瑰。', point:[335,455], flag:{x:72,y:-128,side:'right',w:126}, symbol:'rose' },
+    { name:'国王星球', short:'国王星球', theme:'第三站 · 权威与孤独', copy:'披着白点红袍的国王，把每一次经过都称作命令。权威很大，星球却很小。', whisper:'没有臣民的命令，只是孤独披上了礼服。', point:[575,315], flag:{x:-72,y:-116,side:'left',w:142}, symbol:'crown' },
+    { name:'爱慕虚荣者星球', short:'爱慕虚荣者星球', theme:'第四站 · 掌声与空荡', copy:'帽子举得很高，掌声却只能从想象中借来。空荡的舞台，只住着等待赞美的人。', whisper:'当赞美必须向别人借，舞台再大也只剩回声。', point:[925,315], flag:{x:72,y:-126,side:'right',w:172}, symbol:'hat' },
+    { name:'商人星球', short:'商人星球', theme:'第五站 · 占有与星空', copy:'账本合不上，星星数不完。他忙着占有光，却没时间抬头看一次星空。', whisper:'把星星写进账本，不等于真正拥有星光。', point:[1215,450], flag:{x:-78,y:-122,side:'left',w:142}, symbol:'ledger' },
+    { name:'点灯人星球', short:'点灯人星球', theme:'第六站 · 职责与温柔秩序', copy:'星球越转越快，命令却没有变。他一次次点亮灯火，是荒途中温柔而固执的秩序。', whisper:'至少这盏灯不是为自己点亮，所以它照亮了别人。', point:[1245,735], flag:{x:-86,y:-142,side:'left',w:158}, symbol:'lamp' },
+    { name:'狐狸的草原', short:'狐狸的草原', theme:'第七站 · 驯服与温柔相遇', copy:'金色的麦浪有了意义。狐狸不求被拥有，只邀请他耐心靠近，学会为相遇负责。', whisper:'真正重要的东西，用眼睛是看不见的。', point:[1065,705], flag:{x:-100,y:75,side:'left',w:158}, symbol:'fox' },
+    { name:'地球沙漠', short:'地球沙漠', theme:'终点 · 水井与心灵答案', copy:'井在黄沙深处发声。旅程抵达地球，也把答案交还给星空：重要的东西，要用心去辨认。', whisper:'沙漠之所以美丽，是因为某处藏着一口水井。', point:[705,680], flag:{x:-96,y:-139,side:'left',w:142}, symbol:'well' }
+  ];
+  const svg = document.getElementById('starMap');
+  const routeBase = document.getElementById('routeBase');
+  const routeInk = document.getElementById('routeInk');
+  const routeTravel = document.getElementById('routeTravel');
+  const vehicle = document.getElementById('vehicle');
+  const vehicleFlip = document.getElementById('vehicleFlip');
+  const vehicleShadow = document.getElementById('vehicleShadow');
+  const propeller = document.getElementById('propeller');
+  const scarf = document.getElementById('scarf');
+  const range = document.getElementById('progressRange');
+  const progressText = document.getElementById('progressText');
+  const playLabel = document.getElementById('playLabel');
+  const playIcon = document.getElementById('playIcon');
+  const journeyStatus = document.getElementById('journeyStatus');
+  const storyContent = document.getElementById('storyContent');
+  const chapterDots = [...document.getElementById('chapterDots').children];
+  let seed = 6121944;
+  const random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+  const el = (tag, attrs = {}, text) => {
+    const node = document.createElementNS(NS, tag);
+    for (const [key,value] of Object.entries(attrs)) node.setAttribute(key, value);
+    if (text !== undefined) node.textContent = text;
+    return node;
+  };
+
+  // Seeded, varied print marks: no repeated star grid.
+  const starField = document.getElementById('starField');
+  for (let i = 0; i < 178; i++) {
+    const x = 25 + random() * 1550, y = 28 + random() * 875;
+    const r = .8 + random() * 2.7;
+    const opacity = (.2 + random() * .48).toFixed(2);
+    if (i % 9 === 0) {
+      const s = 8 + random() * 15;
+      starField.appendChild(el('use', { href:'#cutStar', x:(x-s/2).toFixed(1), y:(y-s/2).toFixed(1), width:s.toFixed(1), height:s.toFixed(1), opacity }));
+    } else {
+      starField.appendChild(el('circle', { cx:x.toFixed(1), cy:y.toFixed(1), r:r.toFixed(1), fill:i%4 ? '#d8cfb9' : '#8fa9b2', opacity }));
+    }
+  }
+
+  function routePath(points) {
+    let d = `M${points[0][0]} ${points[0][1]}`;
+    for (let i = 0; i < points.length - 1; i++) {
+      const p0 = points[Math.max(0,i-1)], p1 = points[i], p2 = points[i+1], p3 = points[Math.min(points.length-1,i+2)];
+      const c1 = [p1[0] + (p2[0]-p0[0])/6, p1[1] + (p2[1]-p0[1])/6];
+      const c2 = [p2[0] - (p3[0]-p1[0])/6, p2[1] - (p3[1]-p1[1])/6];
+      d += ` C${c1[0].toFixed(1)} ${c1[1].toFixed(1)} ${c2[0].toFixed(1)} ${c2[1].toFixed(1)} ${p2[0]} ${p2[1]}`;
+    }
+    return d;
+  }
+  const d = routePath(stations.map(s => s.point));
+  routeBase.setAttribute('d', d);
+  routeInk.setAttribute('d', d);
+  routeTravel.setAttribute('d', d);
+  const totalLength = routeInk.getTotalLength();
+  const stops = stations.map((station, index) => {
+    if (index === 0) return 0;
+    if (index === stations.length - 1) {
+      // The Catmull–Rom spline passes through every anchor; locate the exact printed stop.
+    }
+    let best = 0, dist = Infinity;
+    for (let j = 0; j <= 1400; j++) {
+      const len = totalLength * j / 1400;
+      const p = routeInk.getPointAtLength(len);
+      const dd = (p.x-station.point[0])**2 + (p.y-station.point[1])**2;
+      if (dd < dist) { dist = dd; best = len; }
+    }
+    return best / totalLength;
+  });
+  stops[0] = 0;
+  stops[stops.length-1] = 1;
+  routeTravel.style.strokeDasharray = `${totalLength} ${totalLength}`;
+  routeTravel.style.strokeDashoffset = totalLength;
+  const pins = document.getElementById('routePins');
+  stations.forEach((station, i) => {
+    pins.appendChild(el('circle', { cx:station.point[0], cy:station.point[1], r:7, fill:'#27324f', stroke:'#e3b75e', 'stroke-width':2 }));
+    pins.appendChild(el('circle', { cx:station.point[0], cy:station.point[1], r:2.5, fill:'#f0d48c' }));
+  });
+
+  function addFlag(station, i) {
+    const group = document.getElementById(`station-${i}`);
+    const f = station.flag;
+    const sign = f.side === 'right' ? 1 : -1;
+    const flag = el('g', { class:'flag', transform:`translate(${f.x} ${f.y})` });
+    flag.appendChild(el('path', { d:'M0 58V-18', fill:'none', stroke:'#40364b', 'stroke-width':5, 'stroke-linecap':'round' }));
+    flag.appendChild(el('path', { d:'M-1 56V-16', fill:'none', stroke:'#c9ad78', 'stroke-width':2, 'stroke-linecap':'round' }));
+    const paper = el('g', { class:'flag-paper', filter:'url(#smallShadow)' });
+    const path = sign === 1
+      ? `M2-18H${f.w}L${f.w-9} 17H2Z`
+      : `M-2-18H${-f.w}L${-f.w+9} 17H-2Z`;
+    paper.appendChild(el('path', { class:'flag-cloth', d:path, stroke:'#40364b', 'stroke-width':1.8, 'stroke-linejoin':'round' }));
+    const lip = sign === 1 ? `M7-13H${f.w-8}` : `M-7-13H${-f.w+8}`;
+    paper.appendChild(el('path', { d:lip, fill:'none', stroke:'#f5ebd7', 'stroke-width':2, opacity:'.72', 'stroke-linecap':'round' }));
+    paper.appendChild(el('text', { x:sign*f.w/2, y:5, 'text-anchor':'middle', fill:'#40364b', 'font-size':i===3?17:18, 'font-weight':700, 'letter-spacing':'.5', 'font-family':'"Noto Serif SC","Songti SC","SimSun",serif' }, station.name));
+    flag.appendChild(paper);
+    flag.appendChild(el('circle', { cx:0, cy:-20, r:5, fill:'#d7a64c', stroke:'#40364b', 'stroke-width':1.5 }));
+    const mark = el('use', { class:'visit-mark', href:'#cutStar', x:sign===1?f.w-15:-f.w-3, y:-35, width:20, height:20 });
+    flag.appendChild(mark);
+    group.appendChild(flag);
+    const badge = el('g', { transform:'translate(-76 61)', filter:'url(#smallShadow)', 'aria-hidden':'true' });
+    badge.appendChild(el('circle', { r:19, fill:'#e9dfc5', stroke:'#40364b', 'stroke-width':2 }));
+    badge.appendChild(el('text', { x:0, y:5, 'text-anchor':'middle', fill:'#40364b', 'font-family':'Georgia,serif', 'font-size':15, 'font-style':'italic', 'font-weight':700 }, String(i+1).padStart(2,'0')));
+    group.appendChild(badge);
+  }
+  stations.forEach(addFlag);
+
+  const nav = document.getElementById('routeNav');
+  stations.forEach((station, i) => {
+    const button = document.createElement('button');
+    button.className = 'stop-btn';
+    button.innerHTML = `<span class="num">${String(i+1).padStart(2,'0')}</span><span class="name">${station.short}</span>`;
+    button.setAttribute('aria-label', `前往第${i+1}站：${station.name}`);
+    button.addEventListener('click', () => goTo(i));
+    nav.appendChild(button);
+  });
+  const navButtons = [...nav.children];
+
+  const symbolSvgs = {
+    star:'<use href="#cutStar" x="4" y="4" width="52" height="52"/>',
+    rose:'<path d="M28 55 29 26H33L34 55Z" fill="#657b58"/><path d="M30 42Q13 39 16 30 27 31 31 39M32 37Q45 26 49 35 42 43 33 44" fill="#83977b" stroke="#40364b" stroke-width="1.5"/><use href="#roseBloom" x="7" y="0" width="48" height="48"/>',
+    crown:'<path d="M5 45 10 12 23 27 30 6 39 27 52 12 55 45Z" fill="#d7a64c" stroke="#40364b" stroke-width="2"/><path d="M7 42H53V53H7Z" fill="#c96a5e" stroke="#40364b" stroke-width="2"/><path d="M12 15 23 29 30 10" fill="none" stroke="#f0d48c" stroke-width="3"/>',
+    hat:'<path d="M4 42Q30 33 56 42L51 52H9Z" fill="#746c9a" stroke="#40364b" stroke-width="2"/><path d="M16 39 21 5Q30 0 40 5L45 39Z" fill="#746c9a" stroke="#40364b" stroke-width="2"/><path d="M19 24H43" stroke="#c96a5e" stroke-width="8"/>',
+    ledger:'<path d="M5 8 30 13 55 8V52L30 57 5 52Z" fill="#e9dfc5" stroke="#40364b" stroke-width="2"/><path d="M30 13V57M12 20 24 23M12 29 24 32M36 22 48 19M36 31 48 28M12 39 24 42M36 40 48 37" stroke="#9b7657" stroke-width="2"/><use href="#cutStar" x="34" y="34" width="18" height="18"/>',
+    lamp:'<circle cx="30" cy="20" r="27" fill="url(#lampGlow)"/><path d="M26 55 27 30H33L34 55Z" fill="#53606a"/><path d="M15 29 20 6H40L45 29Z" fill="#e3b75e" stroke="#40364b" stroke-width="2"/><path d="M20 6 30 0 40 6M14 30H46" stroke="#40364b" stroke-width="3"/><path d="M24 10 21 24" stroke="#f5ebd7" stroke-width="3"/>',
+    fox:'<path d="M8 25 5 3 23 14Q30 10 37 14L55 3 52 26Q48 47 30 52 12 47 8 25Z" fill="#c8734c" stroke="#40364b" stroke-width="2"/><path d="M12 28Q30 48 48 28L40 46 30 54 20 46Z" fill="#ead9b9"/><circle cx="20" cy="26" r="3" fill="#40364b"/><circle cx="40" cy="26" r="3" fill="#40364b"/><path d="M26 38H34L30 43Z" fill="#40364b"/>',
+    well:'<path d="M8 50V8M52 50V8M4 9H56" stroke="#765646" stroke-width="7" stroke-linecap="round"/><path d="M30 10V28" stroke="#40364b" stroke-width="3"/><path d="M21 25H39L36 41H24Z" fill="#6b9993" stroke="#40364b" stroke-width="2"/><path d="M3 48Q30 37 57 48V57Q30 65 3 57Z" fill="#9c8d77" stroke="#40364b" stroke-width="2"/>'
+  };
+
+  let progress = 0;
+  let current = 0;
+  let playing = false;
+  let speed = 1;
+  let holdUntil = performance.now() + 1900;
+  let nextStop = 1;
+  let tween = null;
+  let lastTime = performance.now();
+  let visited = new Set([0]);
+  let lastUiPercent = -1;
+
+  function nearestStation(p) {
+    let best = 0, distance = Infinity;
+    stops.forEach((stop,i) => { const d = Math.abs(stop-p); if (d < distance) { distance=d; best=i; } });
+    return best;
+  }
+  function setStory(i, announce = true) {
+    current = i;
+    const station = stations[i];
+    document.getElementById('storyCount').textContent = `${String(i+1).padStart(2,'0')} / 08`;
+    document.getElementById('storyTitle').textContent = station.name;
+    document.getElementById('storyTheme').textContent = station.theme;
+    document.getElementById('storyCopy').textContent = station.copy;
+    document.getElementById('storyWhisper').textContent = station.whisper;
+    document.getElementById('storySymbol').innerHTML = symbolSvgs[station.symbol];
+    document.querySelectorAll('.station').forEach((node,index) => {
+      node.classList.toggle('is-active', index === i);
+      node.classList.toggle('is-visited', visited.has(index));
+      node.classList.toggle('is-future', !visited.has(index) && index !== i);
+      if (index === i) node.setAttribute('aria-current','step'); else node.removeAttribute('aria-current');
+    });
+    navButtons.forEach((button,index) => {
+      button.classList.toggle('active', index === i);
+      button.classList.toggle('visited', visited.has(index));
+      if (index === i) button.setAttribute('aria-current','step'); else button.removeAttribute('aria-current');
+    });
+    chapterDots.forEach((dot,index) => { dot.classList.toggle('active',index===i); dot.classList.toggle('visited',visited.has(index)); });
+    range.setAttribute('aria-valuetext', `第${i+1}站，${station.name}`);
+    if (announce && !reduceMotion) {
+      storyContent.classList.remove('turn');
+      void storyContent.offsetWidth;
+      storyContent.classList.add('turn');
+    }
+  }
+  function updatePlayButton() {
+    if (reduceMotion) {
+      playLabel.textContent = '逐站游览';
+      playIcon.setAttribute('d','M6 3 16 10 6 17Z');
+      journeyStatus.textContent = `第 ${current+1} 站 · ${stations[current].name}。已尊重减少动态效果设置。`;
+      return;
+    }
+    playLabel.textContent = playing ? '暂停旅程' : (progress >= .999 ? '再次旅行' : '继续旅程');
+    playIcon.setAttribute('d', playing ? 'M5 3H8V17H5ZM12 3H15V17H12Z' : 'M6 3 16 10 6 17Z');
+    if (tween) journeyStatus.textContent = `正在沿金墨航线前往 · ${stations[current].name}`;
+    else if (playing && performance.now() < holdUntil) journeyStatus.textContent = `第 ${current+1} 站 · ${stations[current].name}，停留片刻。`;
+    else if (playing) journeyStatus.textContent = `飞行器正前往下一站 · ${stations[Math.min(nextStop,7)].name}`;
+    else if (progress >= .999) journeyStatus.textContent = '旅程抵达地球沙漠。星空仍在继续。';
+    else journeyStatus.textContent = `第 ${current+1} 站 · ${stations[current].name}，等待再次出发。`;
+  }
+  function updateVisuals(time) {
+    const len = Math.max(0, Math.min(1, progress)) * totalLength;
+    const p = routeInk.getPointAtLength(len);
+    const before = routeInk.getPointAtLength(Math.max(0,len-2.5));
+    const after = routeInk.getPointAtLength(Math.min(totalLength,len+2.5));
+    const dx = after.x-before.x, dy = after.y-before.y;
+    const direction = dx >= 0 ? 1 : -1;
+    const localAngle = Math.atan2(dy, Math.max(.001, dx*direction)) * 180 / Math.PI;
+    const tilt = Math.max(-19,Math.min(19,localAngle)) * .35;
+    vehicle.setAttribute('transform', `translate(${p.x.toFixed(2)} ${(p.y-31).toFixed(2)}) rotate(${tilt.toFixed(2)})`);
+    vehicleFlip.setAttribute('transform', `scale(${direction} 1)`);
+    vehicleShadow.setAttribute('transform', `translate(${(p.x+9).toFixed(2)} ${(p.y+13).toFixed(2)}) scale(${(1+Math.sin(time*.002)*.025).toFixed(3)} 1)`);
+    routeTravel.style.strokeDashoffset = String(totalLength * (1-progress));
+    const percent = Math.round(progress*100);
+    if (percent !== lastUiPercent) {
+      lastUiPercent = percent;
+      range.value = Math.round(progress*1000);
+      range.style.setProperty('--range-progress', `${percent}%`);
+      progressText.textContent = `${String(percent).padStart(2,'0')}%`;
+    }
+    if (!reduceMotion) {
+      propeller.setAttribute('transform', `rotate(${playing && !tween ? (time*.19)%360 : 0})`);
+      scarf.setAttribute('transform', `translate(-20 5) rotate(${Math.sin(time*.003)*4})`);
+      document.querySelectorAll('.paper-life').forEach(node => {
+        const phase = Number(node.dataset.phase || 0);
+        const kind = node.dataset.life;
+        const amp = kind === 'smoke' ? 4 : kind === 'dust' ? 5 : 3;
+        const x = kind === 'dust' ? Math.sin(time*.0008+phase)*amp : 0;
+        const y = kind === 'dust' ? 0 : Math.sin(time*.001+phase)*amp;
+        node.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${(Math.sin(time*.0009+phase)*3).toFixed(2)})`);
+      });
+    }
+  }
+  function setProgress(value, user = false) {
+    progress = Math.max(0,Math.min(1,value));
+    if (user) {
+      visited = new Set(stops.map((stop,i)=>[stop,i]).filter(([stop])=>stop<=progress+.001).map(([,i])=>i));
+      const nearest = nearestStation(progress);
+      if (nearest !== current) setStory(nearest);
+      nextStop = stops.findIndex(stop => stop > progress + .0001);
+      if (nextStop < 0) nextStop = 8;
+    }
+  }
+  function goTo(index, options = {}) {
+    index = Math.max(0,Math.min(7,index));
+    playing = false;
+    const target = stops[index];
+    for (let i=0;i<=index;i++) if (target >= progress) visited.add(i);
+    if (target < progress) visited.add(index);
+    setStory(index);
+    nextStop = index + 1;
+    if (reduceMotion || options.instant) {
+      tween = null;
+      setProgress(target);
+      updateVisuals(performance.now());
+    } else {
+      const distance = Math.abs(target-progress);
+      tween = { from:progress, to:target, start:performance.now(), duration:Math.max(850,Math.min(2200,750+distance*4800)) };
+    }
+    updatePlayButton();
+  }
+  function togglePlay() {
+    if (reduceMotion) { goTo(current >= 7 ? 0 : current+1, {instant:true}); return; }
+    if (progress >= .999) { restart(); playing = true; }
+    else {
+      if (tween) { tween = null; setProgress(progress,true); playing = true; }
+      else playing = !playing;
+    }
+    nextStop = stops.findIndex(stop => stop > progress + .0001);
+    if (nextStop < 0) nextStop = 8;
+    holdUntil = performance.now() + 650;
+    lastTime = performance.now();
+    updatePlayButton();
+  }
+  function restart() {
+    playing = false;
+    tween = null;
+    progress = 0;
+    visited = new Set([0]);
+    nextStop = 1;
+    holdUntil = performance.now()+900;
+    setStory(0);
+    updateVisuals(performance.now());
+    updatePlayButton();
+  }
+
+  document.querySelectorAll('.station').forEach((node,index) => {
+    node.addEventListener('click', () => goTo(index));
+    node.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); goTo(index); }
+    });
+  });
+  document.getElementById('playBtn').addEventListener('click', togglePlay);
+  document.getElementById('prevBtn').addEventListener('click', () => goTo(current-1));
+  document.getElementById('nextBtn').addEventListener('click', () => goTo(current+1));
+  document.getElementById('restartBtn').addEventListener('click', restart);
+  range.addEventListener('input', () => {
+    playing = false;
+    tween = null;
+    setProgress(Number(range.value)/1000,true);
+    updateVisuals(performance.now());
+    updatePlayButton();
+  });
+  window.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    const tag = event.target.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+    if (event.key === 'ArrowRight') { event.preventDefault(); goTo(current+1); }
+    else if (event.key === 'ArrowLeft') { event.preventDefault(); goTo(current-1); }
+    else if (event.key === 'Home') { event.preventDefault(); restart(); }
+    else if (event.key === ' ' && !event.target.closest('button,[role="button"]')) { event.preventDefault(); togglePlay(); }
+  });
+  document.addEventListener('visibilitychange', () => { lastTime = performance.now(); });
+
+  function frame(now) {
+    const dt = Math.max(0,Math.min(.05,(now-lastTime)/1000));
+    lastTime = now;
+    if (tween) {
+      const t = Math.max(0,Math.min(1,(now-tween.start)/tween.duration));
+      const eased = t < .5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;
+      setProgress(tween.from+(tween.to-tween.from)*eased);
+      if (t >= 1) {
+        const destination = current;
+        tween = null;
+        setProgress(stops[destination]);
+        holdUntil = now+1600;
+        updatePlayButton();
+      }
+    } else if (playing) {
+      if (now >= holdUntil) {
+        const target = progress + dt*.0108*speed;
+        if (nextStop < stops.length && target >= stops[nextStop]) {
+          setProgress(stops[nextStop]);
+          visited.add(nextStop);
+          setStory(nextStop);
+          nextStop++;
+          holdUntil = now + 2600/speed;
+          if (nextStop === stops.length) { playing = false; progress = 1; }
+          updatePlayButton();
+        } else setProgress(target);
+      }
+    }
+    updateVisuals(now);
+    requestAnimationFrame(frame);
+  }
+  setStory(0,false);
+  updateVisuals(performance.now());
+  updatePlayButton();
+  if (!reduceMotion) {
+    playing = true;
+    updatePlayButton();
+    requestAnimationFrame(frame);
+  } else requestAnimationFrame(frame);
+
+  // Small read-only/testing hook; also useful when embedding the single file.
+  window.__starAtlas = {
+    goTo: index => goTo(index,{instant:true}),
+    restart,
+    setProgress: value => { playing=false; tween=null; setProgress(value,true); updateVisuals(performance.now()); updatePlayButton(); },
+    getState: () => ({ progress, current, playing, visited:[...visited], stops:[...stops], names:stations.map(s=>s.name) }),
+    totalStops: stations.length
+  };
+})();
+</script>
+</body>
+</html>
